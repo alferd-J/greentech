@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GREENTECH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%231f6b3a%22/%3E%3Cpath%20d%3D%22M26.75%2012.96A10.5%2010.5%200%201%200%2030.5%2021H21%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M26.4%2013.2C26.2%208%2029.6%205.2%2035%205.2c.2%205.4-3%208.4-8.6%208z%22%20fill%3D%22%239be07f%22/%3E%3Cpath%20d%3D%22M27.2%2012.4%2032.6%207.6%22%20stroke%3D%22%231f6b3a%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="GREENTECH is a farm-to-table website that connects customers with local farmers and sells fresh produce, ugly produce and eco products made from unsold vegetables. Visitors browse a shop with filters, add items to a cart, check out, and view farmer profiles; farmers manage their products and orders. Clean white and mint green design with pill buttons and illustrated farm scenes, like an online farmers market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#1f6b3a;--g2:#2f8a4c;--gl:#e3efe6;--mint:#E8F5E9;--card:#F0EEEA;--beige:#F1EEEA;--ink:#0f1a14;--ink2:#3c4741;--mut:#6b756f;--line:#e3e7e4;--blue:#2B3BFF;--red:#d93a2f;--dark:#0f1a14;--sh:0 1px 2px #0f1a140d,0 8px 24px #0f1a140f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px 22px;min-height:44px;border:1px solid transparent;font-weight:600;font-size:15px;background:none;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.pill.dark{background:var(--dark);color:#fff}.pill.dark:hover{background:var(--g)}
+.pill.out{border-color:#cfd6d1;background:#fff}.pill.out:hover{border-color:var(--ink)}
+.pill.white{background:#fff;color:var(--ink)}.pill.white:hover{background:var(--gl)}
+.pill.green{background:var(--g);color:#fff}.pill.green:hover{background:#17552d}
+.pill.sold{background:#eceeed;color:#8a938e;cursor:not-allowed}
+.pill.sm{padding:6px 16px;min-height:38px;font-size:14px}
+.err{display:block;color:var(--red);font-size:13px;margin-top:6px}
+.err:empty{display:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9aa39e;vertical-align:middle}
+.dot.on{background:#22a755;box-shadow:0 0 0 3px #22a75526}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"><p style="padding:40px;text-align:center">Loading GREENTECH…</p></div>
+
+<style>
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;background:#ffffffeb;backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px;flex:none}
+.wm{font-weight:800;font-size:19px;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.wm em{font-style:normal;color:var(--g2)}
+footer .wm{color:#fff}footer .wm em{color:#7fcf8f}
+.menu{display:flex;gap:2px;background:#f3f5f3;border:1px solid var(--line);border-radius:999px;padding:4px}
+.menu a{padding:7px 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--ink2);transition:background .2s,color .2s}
+.menu a:hover{color:var(--ink)}
+.menu a.on{background:#fff;color:var(--g);box-shadow:0 1px 3px #0f1a1420;font-weight:600}
+.right{display:flex;align-items:center;gap:10px}
+.login{font-weight:500;font-size:14px;padding:10px 8px;color:var(--ink2)}
+.login:hover{color:var(--ink)}
+.cartbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:border-color .2s}
+.cartbtn:hover{border-color:var(--ink)}
+.cartbtn svg{width:19px;height:19px}
+.badge{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;box-sizing:content-box}
+.badge:empty,.badge[data-n="0"]{display:none}
+.me{position:relative}
+.mebtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px 3px 3px;min-height:42px;font-weight:500;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.dd{position:absolute;right:0;top:50px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:6px;width:210px;display:none}
+.dd.open{display:block}
+.dd a,.dd button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;border:0;background:none;font-size:14px}
+.dd a:hover,.dd button:hover{background:#f3f5f3}
+.dd hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff}
+@media(max-width:900px){.burger{display:grid;place-items:center}.menu{display:none;position:absolute;left:16px;right:16px;top:74px;flex-direction:column;border-radius:16px;box-shadow:var(--sh);background:#fff;padding:8px}.menu a{padding:12px 16px}.nav.open .menu{display:flex}.mebtn span{display:none}.login{display:none}}
+
+/* HOME */
+.hero{background:radial-gradient(55% 60% at 50% 0%,#dff0e3 0%,#f7f8f700 70%),linear-gradient(180deg,#f7f8f7,#eef1ee);padding:72px 0 0;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(56px,12.5vw,156px);font-weight:900;letter-spacing:-.06em;line-height:.9;display:flex;justify-content:center;flex-wrap:wrap;gap:.02em}
+.hw{display:inline-block;padding:0 .02em .06em;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hw.g{background:linear-gradient(100deg,#14532d 0%,#1f7a3f 25%,#6fd08a 50%,#1f7a3f 75%,#14532d 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s cubic-bezier(.2,.7,.2,1) both,sheen 7s ease-in-out 1s infinite}
+.hw.t{color:var(--ink);animation-delay:.12s}
+.hero .pill{margin:28px 0 48px;animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.go{position:relative;overflow:hidden;box-shadow:0 10px 30px #0f1a1433}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#fff0 30%,#ffffff40 50%,#fff0 70%);transform:translateX(-100%);animation:shine 3.5s 1.5s ease-in-out infinite}
+.arr{display:inline-block;transition:transform .25s}
+.pill:hover .arr{transform:translateX(4px)}
+.bwrap{border-radius:24px 24px 0 0;overflow:hidden;animation:rise 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
+.banner{width:100%;height:clamp(260px,44vw,560px);object-fit:cover;animation:kb 2.4s .35s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+main{animation:fadein .45s ease both}
+.nav{transition:box-shadow .3s}.nav.sc{box-shadow:0 6px 24px #0f1a1412}
+.badge.bump{animation:bump .45s ease}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.stag figure:nth-child(even).rv.in{transform:none}
+.sec{padding:96px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.split h2{font-size:clamp(30px,4vw,46px);max-width:520px}
+.split p{color:var(--mut);margin:0;max-width:500px;font-size:17px}
+.stag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.stag figure{margin:0}
+.stag figure:nth-child(even){margin-top:56px}
+.stag img{width:100%;height:380px;object-fit:cover;border-radius:16px;transition:transform .4s}
+.stag figure:hover img{transform:scale(1.02)}
+.stag figcaption{font-weight:600;font-size:15px;margin-top:14px}
+.over{position:relative;border-radius:24px;overflow:hidden;color:#fff}
+.over>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b140ecc,#0b140e66 60%,#0b140e99);z-index:1}
+.over>div{position:relative;z-index:2}
+.collab>div{min-height:440px;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.collab h2{font-size:clamp(28px,3.6vw,44px);max-width:620px}
+.collab .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.collab .row a:first-child{text-decoration:underline;text-underline-offset:4px;font-size:14px;opacity:.9}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.feat article{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:box-shadow .25s}
+.feat article:hover{box-shadow:var(--sh)}
+.feat img{width:100%;height:240px;object-fit:cover}
+.feat div{padding:24px}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+.news>div{min-height:380px;padding:48px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px}
+.news h2{font-size:clamp(28px,3.6vw,44px)}
+.sub{display:flex;gap:8px;width:min(500px,100%);flex-wrap:wrap;background:#fff;border-radius:999px;padding:6px}
+.sub input{flex:1 1 200px;min-height:44px;border-radius:999px;border:0;padding:0 18px;font-size:16px;color:#111;background:none;outline:0}
+.okmsg{font-size:14px;margin:0;min-height:20px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:14px}.stag{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:1fr}.sec{padding:72px 0}}
+@media(max-width:560px){.stag{grid-template-columns:1fr}.stag figure:nth-child(even){margin-top:0}.stag img{height:300px}.collab>div{padding:28px}.sub{border-radius:24px}}
+
+/* FOOTER */
+footer{background:#0c1510;color:#d6ded9;padding:72px 0 32px}
+.ft{display:grid;grid-template-columns:1.2fr 2fr;gap:56px}
+.ft .logo{color:#fff}
+.ft p{color:#98a59d;font-size:14px;max-width:340px;margin:16px 0 20px}
+.soc{display:flex;gap:8px}
+.soc a{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff26;display:grid;place-items:center;transition:background .2s}
+.soc a:hover{background:var(--g)}
+.soc svg{width:16px;height:16px;fill:#fff}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cols h4{color:#fff;margin:0 0 14px;font-size:14px;font-weight:600}
+.cols a{display:block;color:#98a59d;font-size:14px;padding:5px 0}
+.cols a:hover{color:#fff}
+.touch{border-top:1px solid #ffffff1a;margin-top:56px;padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.touch h3{font-size:clamp(26px,3vw,36px);color:#fff;margin-bottom:18px}
+.touch .sub{background:#ffffff12;border:1px solid #ffffff26}
+.touch .sub input{color:#fff}
+.touch .sub input::placeholder{color:#aab6ae}
+.info{display:grid;gap:12px;font-size:14px;color:#c4cec8}
+.info b{color:#fff;font-weight:600;display:inline-block;width:80px}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid #ffffff1a;font-size:13px;color:#7d8a82;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.ft,.touch{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* APP PAGES */
+.leafy{position:relative;background:var(--mint);overflow:hidden;min-height:80vh;padding:48px 0 96px}
+.vine{position:absolute;width:280px;pointer-events:none;opacity:.18}
+.vine.tl{top:-20px;left:-30px}.vine.br{bottom:-20px;right:-30px;transform:rotate(180deg)}
+.vine.tr{top:-20px;right:-30px;transform:scaleX(-1)}.vine.bl{bottom:-20px;left:-30px;transform:scaleY(-1)}
+.leafy .wrap{position:relative;z-index:1}
+.ptitle{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.03em;text-shadow:0 2px 8px #0f1a1414;margin-bottom:28px}
+.gcard{background:#fff;border:1px solid #dfe9e1;border-radius:24px;padding:28px;box-shadow:var(--sh)}
+.pgrid{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start}
+.ptop{display:grid;grid-template-columns:220px 1fr;gap:32px}
+.pphoto{width:220px;height:220px;border-radius:20px;object-fit:cover}
+.pname{font-weight:700;font-size:19px;margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pname small{font-weight:500;font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;background:#eef7f0;padding:3px 10px;border-radius:999px}
+.bio{text-align:center;margin:0;font-size:15px;color:var(--ink2);align-self:center}
+.meta{text-align:right;color:var(--mut);font-size:13px;margin-top:16px;line-height:1.7}
+.divider{height:1px;background:var(--line);margin:28px 0}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.thumbs a{display:block;border-radius:999px;overflow:hidden;aspect-ratio:2/1;transition:box-shadow .2s,transform .2s}
+.thumbs a:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pay{position:relative;overflow:hidden}
+.pay::after{content:"";position:absolute;top:0;right:0;bottom:0;width:56px;background:linear-gradient(90deg,#fff0,#fff);pointer-events:none}
+.payh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.payh h3{font-size:19px}
+.icon{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.icon:hover{background:#f3f5f3}
+.icon svg{width:19px;height:19px}
+.paysearch{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:#fff;min-height:42px;font-size:16px}
+.payl{list-style:none;margin:0;padding:0}
+.payl li{display:flex;align-items:center;gap:14px;padding:14px 0}
+.payl li+li{border-top:1px solid var(--line)}
+.pi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px}
+.pi.gcash{background:#0a6cf0}.pi.lb{background:#167a3e;font-size:11px}.pi.cod{background:#7a6a5f;font-size:11px}
+.payl strong{display:block;font-size:15px}
+.payl small{color:var(--mut);letter-spacing:1px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fcard{background:#fff;border:1px solid #dfe9e1;border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center;transition:box-shadow .2s}
+.fcard:hover{box-shadow:var(--sh)}
+.fcard img{width:84px;height:84px;border-radius:16px;object-fit:cover}
+.fcard h3{font-size:17px}
+.fcard p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+@media(max-width:620px){.ptop{grid-template-columns:1fr;justify-items:center}.meta{text-align:center}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{padding:20px}}
+
+/* AUTH */
+.auth{background:var(--beige);min-height:100vh;padding:28px 32px 48px;display:flex;flex-direction:column}
+.alogo{display:inline-flex;align-items:center;gap:10px;border:1px solid #8e44ad;border-radius:10px;padding:10px 16px 10px 10px;width:max-content;background:#fff;position:relative}
+.alogo svg{width:40px;height:40px}
+.alogo .wm{font-size:20px}
+.alogo small{position:absolute;left:60px;bottom:7px;font-size:10px;color:var(--mut);letter-spacing:.02em}
+.alogo .wm{margin-bottom:12px}
+.agrid{flex:1;display:grid;grid-template-columns:55fr 45fr;gap:40px;align-items:center;max-width:1240px;width:100%;margin:0 auto}
+.collage{position:relative;height:clamp(420px,44vw,540px)}
+.collage img{position:absolute;object-fit:cover;box-shadow:0 18px 40px #0f1a1433}
+.c1{left:0;top:0;width:52%;height:58%;z-index:1}
+.c2{right:2%;top:8%;width:40%;height:42%;z-index:2}
+.c3{left:6%;bottom:2%;width:36%;height:38%;z-index:2}
+.c4{left:36%;bottom:0;width:36%;height:48%;z-index:3}
+.tagline{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.3;margin:28px 0 0;max-width:520px}
+.aform{width:min(300px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.ahead{text-align:center;font-weight:700;font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.ain{width:100%;min-height:48px;border:2px solid #111;border-radius:999px;background:#fff;text-align:center;font-weight:600;font-size:15px;padding:8px 16px;transition:border-color .2s,box-shadow .2s;outline:0}
+.ain:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2b3bff22}
+.ain::placeholder{color:#111;font-weight:700;letter-spacing:.06em;font-size:13px}
+textarea.ain{border-radius:20px;min-height:96px;resize:vertical;text-align:left}
+textarea.ain::placeholder{text-align:center}
+select.ain{appearance:none;cursor:pointer;text-align-last:center;font-weight:700;font-size:13px;letter-spacing:.06em}
+.bluebtn{min-height:48px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:14px;letter-spacing:.08em;box-shadow:0 0 0 4px #2b3bff26;transition:background .2s,box-shadow .2s;margin-top:8px}
+.bluebtn:hover{background:#1f2de0;box-shadow:0 0 0 6px #2b3bff2e}
+.whitebtn{min-height:48px;border-radius:999px;border:2px solid var(--blue);background:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transition:background .2s}
+.whitebtn:hover{background:#f1f2ff}
+.alink{font-size:13px;text-decoration:underline;text-underline-offset:3px;text-align:center;color:var(--ink2)}
+.gap{height:20px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:2px solid #111;border-radius:999px;padding:4px;margin-bottom:6px}
+.roles button{min-height:38px;border-radius:999px;border:0;background:none;font-weight:700;font-size:12px;letter-spacing:.08em}
+.roles button.on{background:var(--blue);color:#fff}
+.upl{position:relative;display:block}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upl span{display:grid;place-items:center;min-height:48px;border:2px dashed #111;border-radius:999px;background:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-align:center;padding:4px 12px}
+.upl:focus-within span{border-color:var(--blue)}
+.demo{font-size:12px;color:var(--mut);text-align:center;line-height:1.6;background:#ffffff99;border-radius:12px;padding:10px;margin:8px 0 0}
+.atag2{display:none}
+.amsg{font-size:13px;text-align:center;color:#1b5e20}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.collage,.agrid>.left .tagline{display:none}.atag2{display:block;text-align:center;margin:28px auto 0}.alogo{align-self:center;margin-bottom:24px}.auth{padding:24px 20px 40px}}
+
+/* SHOP */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.shead .ptitle{margin-bottom:6px}
+.shead p{margin:0;color:var(--mut)}
+.stools{display:flex;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe9e1;border-radius:999px;padding:0 16px;min-height:46px;width:min(340px,70vw);transition:border-color .2s,box-shadow .2s}
+.search svg{width:18px;height:18px;flex:none;color:var(--mut)}
+.search input{border:0;outline:0;background:none;width:100%;font-size:15px}
+.search:focus-within{border-color:var(--g2);box-shadow:0 0 0 4px #2f8a4c1f}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+.cats button{flex:none;border-radius:999px;border:1px solid #d3e4d7;background:#fff;padding:8px 18px;min-height:40px;font-weight:500;font-size:14px;color:var(--ink2);transition:all .2s}
+.cats button:hover{border-color:var(--g2);color:var(--ink)}
+.cats button.on{background:var(--g);border-color:var(--g);color:#fff}
+.sgrid{display:grid;grid-template-columns:20% minmax(0,1fr);gap:24px;align-items:start}
+.side{background:#fff;border:1px solid #dfe9e1;border-radius:24px;padding:24px;position:sticky;top:88px;box-shadow:var(--sh)}
+.side h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.side .blk+.blk{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.side input[type=range]{width:100%;accent-color:var(--g)}
+.side select{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:15px}
+.rng{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--g)}
+.fbtn,.sideclose{display:none}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{background:#fff;border:1px solid #dfe9e1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s}
+.pc:hover{box-shadow:0 12px 32px #0f1a141f;border-color:#cddfd1}
+.pimg{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#f3f5f3}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .pimg img{transform:scale(1.04)}
+.tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffffeb;color:var(--g);letter-spacing:.01em}
+.tag.eco{background:#1f6b3a;color:#fff}.tag.ugly{background:#e8590c;color:#fff}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pn{font-weight:600;font-size:15px;line-height:1.3}
+.pr{color:var(--g);font-weight:700;font-size:16px}
+.pr s{color:#9aa39e;font-weight:500;font-size:13px;margin-left:6px}
+.frow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.frow:hover{color:var(--g)}
+.frow img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.stk{font-size:12.5px;color:var(--mut)}
+.buy{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.buy .step{flex:none}
+.buy .pill{flex:1 1 110px;padding:8px 12px;font-size:14px;white-space:nowrap;min-height:40px}
+.step{display:inline-flex;align-items:center;background:#fff;border-radius:999px;border:1px solid var(--line)}
+.step button{width:34px;height:38px;border:0;background:none;font-size:16px;font-weight:500;border-radius:999px;color:var(--ink2)}
+.step button:hover{background:#f3f5f3;color:var(--ink)}
+.step span{min-width:22px;text-align:center;font-weight:600;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;background:#fff;border:1px dashed #cfdcd2;border-radius:20px;color:var(--mut)}
+@media(max-width:1200px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}.fbtn{display:inline-flex}.side{display:none;position:fixed;inset:auto 0 0 0;top:auto;z-index:60;border-radius:24px 24px 0 0;max-height:85vh;overflow:auto}.side.open{display:block}.sideclose{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pb{padding:12px}}
+@media(max-width:480px){.buy .step{width:100%;justify-content:space-between}}
+
+/* DETAILS / CART / CHECKOUT / DASH */
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;margin-bottom:16px;min-height:44px;color:var(--ink2)}
+.back:hover{color:var(--ink)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;transition:object-position .3s,transform .3s}
+.ovals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.ovals button{border:2px solid transparent;padding:0;border-radius:999px;overflow:hidden;aspect-ratio:2/1;background:none;opacity:.7;transition:opacity .2s,border-color .2s}
+.ovals button.on,.ovals button:hover{opacity:1}
+.ovals button.on{border-color:var(--g)}
+.ovals img{width:100%;height:100%;object-fit:cover}
+.dinfo h1{font-size:clamp(28px,3.4vw,40px);margin:14px 0 8px}
+.dinfo .pr{font-size:22px}
+.dinfo .tag{position:static;display:inline-block;font-size:12px}
+.dinfo p{color:var(--ink2)}
+.fmini{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:14px;margin:20px 0}
+.fmini img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.fmini a.v{margin-left:auto;color:var(--g);font-weight:600;font-size:14px;padding:10px 0}
+.fmini a.v:hover{text-decoration:underline}
+.dbuy{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scrim{position:fixed;inset:0;background:#0b140e66;z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px #0f1a1426}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px}
+.citems{flex:1;overflow:auto;padding:4px 24px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ci b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.ci small{color:var(--mut);font-size:12.5px}
+.ci .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px}
+.x{border:0;background:none;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:#8a938e}
+.x:hover{background:#fdecea;color:var(--red)}
+.tot{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.co{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.co h3{font-size:18px;margin-bottom:16px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fld label{font-size:13px;font-weight:600;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{min-height:46px;border-radius:12px;border:1px solid #d6ddd8;background:#fff;padding:10px 14px;font-size:15px;outline:0;transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--g2);box-shadow:0 0 0 4px #2f8a4c1f}
+.fld textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rc{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d6ddd8;border-radius:14px;padding:14px;cursor:pointer;font-weight:500;font-size:14px;transition:border-color .2s,background .2s}
+.rc input{position:absolute;opacity:0}
+.rc:hover{border-color:#a9bdaf}
+.rc:has(input:checked){border-color:var(--g);background:#f2f9f4;box-shadow:inset 0 0 0 1px var(--g)}
+.rc:has(input:focus-visible){outline:2px solid var(--g2);outline-offset:2px}
+.rc .pi{width:32px;height:32px;font-size:13px}
+.sumi{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;color:var(--ink2)}
+.ok{text-align:center;max-width:560px;margin:40px auto}
+.ok .chkc{width:72px;height:72px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;margin:0 auto 20px;font-size:34px}
+.ok h1{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+.ok p{color:var(--ink2)}
+.onum{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-weight:600;margin:10px 0 24px;letter-spacing:.06em;font-size:15px}
+.olist{display:grid;gap:14px}
+.ord{background:#fff;border:1px solid #dfe9e1;border-radius:20px;padding:22px}
+.ordh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ordh b{font-size:16px}
+.ordh small{color:var(--mut)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 4px}
+.track div{font-size:12px;text-align:center;color:#9aa39e}
+.track div::before{content:"";display:block;height:4px;border-radius:2px;background:#e3e7e4;margin-bottom:8px}
+.track div.on{color:var(--g);font-weight:600}
+.track div.on::before{background:var(--g)}
+.oitems{font-size:14px;color:var(--ink2)}
+.stsel{min-height:38px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff;font-size:14px;margin-left:6px}
+.ptable{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid #dfe9e1;border-radius:16px;padding:12px}
+.prow img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.prow b{display:block;font-weight:600}
+.prow small{color:var(--mut);font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.del{background:#fdecea;color:var(--red)}
+.del:hover{background:#fbd5d1}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:#0b140e80}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:24px;padding:28px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0f1a1440}
+.mbox .upl span{border-radius:12px;border:1px dashed #a9bdaf;font-size:13px;letter-spacing:0}
+.prof{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.prof img{width:104px;height:104px;border-radius:20px;object-fit:cover}
+.prof h2{font-size:26px}
+.prof p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--dark);color:#fff;padding:12px 22px;border-radius:12px;z-index:99;transition:transform .3s;font-size:14px;max-width:90vw;text-align:center;box-shadow:var(--sh)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.det,.co{grid-template-columns:1fr}.rcards{grid-template-columns:1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.prow{grid-template-columns:56px minmax(0,1fr)}.prow img{width:56px;height:56px}.acts{grid-column:1/-1;justify-content:flex-start}}
+
+/* SIGN UP */
+.sucard{background:#fff;border:1px solid #e4dfd8;border-radius:24px;padding:32px;box-shadow:0 1px 2px #0f1a140d,0 20px 50px #0f1a1414;width:min(500px,100%);margin:0 auto}
+.sucard h2{font-size:26px;letter-spacing:-.02em}
+.lead{color:var(--mut);font-size:14px;margin:6px 0 22px}
+.sech{font-size:13px;font-weight:600;color:var(--ink);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.sech::after{content:"";flex:1;height:1px;background:var(--line)}
+.rolecs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rolec{position:relative;text-align:left;border:1px solid #dcd6ce;background:#fff;border-radius:16px;padding:16px;display:grid;gap:4px;transition:border-color .2s,background .2s,box-shadow .2s}
+.rolec:hover{border-color:#a7a0f5}
+.rolec .ric{width:38px;height:38px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center;color:var(--ink2);margin-bottom:8px;transition:background .2s,color .2s}
+.rolec .ric svg{width:20px;height:20px}
+.rolec b{font-size:15px}
+.rolec small{font-size:12.5px;color:var(--mut);line-height:1.4}
+.rolec.on{border-color:var(--blue);background:#f6f7ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.rolec.on .ric{background:var(--blue);color:#fff}
+.rolec::after{content:"";position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:50%;border:1.5px solid #cfc9c1;background:#fff}
+.rolec.on::after{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.sf{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.sf label{font-size:13px;font-weight:600;color:var(--ink2)}
+.sf input,.sf select,.sf textarea{width:100%;min-height:46px;border:1px solid #d8d3cc;border-radius:12px;background:#fff;padding:10px 14px;font-size:15px;outline:0;transition:border-color .2s,box-shadow .2s}
+.sf textarea{min-height:92px;resize:vertical}
+.sf input::placeholder,.sf textarea::placeholder{color:#a3a9a5}
+.sf input:focus,.sf select:focus,.sf textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2b3bff1f}
+.sf:has(.err:not(:empty)) input,.sf:has(.err:not(:empty)) select,.sf:has(.err:not(:empty)) textarea{border-color:var(--red)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.phup{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.phup img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.upbtn{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #d8d3cc;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;background:#fff}
+.upbtn:hover{border-color:var(--ink)}
+.upbtn:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.upbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hint{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.hint.lock{margin:-4px 0 4px}
+.sucard .bluebtn{width:100%;margin-top:20px;letter-spacing:0;font-size:15px}
+.alt{text-align:center;font-size:14px;color:var(--mut);margin:16px 0 0}
+.alt a{color:var(--blue);font-weight:600}
+.alt a:hover{text-decoration:underline}
+@media(max-width:520px){.sucard{padding:22px;border-radius:20px}.g2,.rolecs{grid-template-columns:1fr}}
+
+/* AUTH EFFECTS + LOGIN */
+.auth{position:relative;overflow:hidden}
+.auth::before,.auth::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.auth::before{width:520px;height:520px;background:#cfe8d4;top:-160px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
+.auth::after{width:420px;height:420px;background:#dcdcff;bottom:-160px;left:30%;opacity:.7;animation:drift 18s ease-in-out infinite alternate-reverse}
+.auth>*{position:relative;z-index:1}
+.alogo{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.collage img{animation:pop .9s cubic-bezier(.2,.7,.2,1) both,float 7s ease-in-out infinite alternate;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.collage img:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 28px 60px #0f1a1440;z-index:5}
+.c1{animation-delay:.1s,1s}.c2{animation-delay:.25s,1.6s}.c3{animation-delay:.4s,2.2s}.c4{animation-delay:.55s,1.3s}
+.tagline{animation:rise .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.sucard{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.sucard .sf,.sucard .rolecs,.sucard .rem,.sucard .bluebtn,.sucard .or,.sucard .whitebtn,.sucard .demo2,.sucard .sech{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.sucard>*:nth-child(3){animation-delay:.25s}.sucard>*:nth-child(4){animation-delay:.32s}.sucard>*:nth-child(5){animation-delay:.39s}.sucard>*:nth-child(6){animation-delay:.46s}.sucard>*:nth-child(7){animation-delay:.53s}.sucard>*:nth-child(8){animation-delay:.6s}.sucard>*:nth-child(n+9){animation-delay:.67s}
+.bluebtn{position:relative;overflow:hidden}
+.bluebtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#fff0 30%,#ffffff55 50%,#fff0 70%);transform:translateX(-100%);animation:shine 3.5s 1.2s ease-in-out infinite}
+.bluebtn:active{transform:scale(.98)}
+.whitebtn{transition:background .2s,transform .2s}.whitebtn:hover{transform:translateY(-1px)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes float{to{translate:0 -10px}}
+@keyframes drift{to{transform:translate(-60px,40px) scale(1.1)}}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fgt{font-size:13px;color:var(--blue);font-weight:600}.fgt:hover{text-decoration:underline}
+.pw{position:relative}
+.pw input{padding-right:70px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:13px;font-weight:600;color:var(--ink2);padding:8px 10px;border-radius:8px;min-height:36px}
+.eye:hover{background:#f3f4f6}
+.rem{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);cursor:pointer;min-height:36px;margin:-2px 0 0}
+.rem input{width:18px;height:18px;accent-color:var(--blue)}
+.or{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);margin:22px 0 12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.sucard .whitebtn{width:100%;border-width:1.5px;font-size:15px}
+.demo2{margin-top:20px;padding:14px;border-radius:14px;background:#f7f6f3;text-align:center}
+.demo2 span{display:block;font-size:12px;color:var(--mut);margin-bottom:10px}
+.demo2 div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.demo2 button{border:1px solid #dcd6ce;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;min-height:36px;transition:border-color .2s,color .2s}
+.demo2 button:hover{border-color:var(--blue);color:var(--blue)}
+.sucard .amsg{margin:14px 0 0;font-size:13px;color:#1b5e20;background:#eef7f0;border-radius:12px;padding:0}
+.sucard .amsg:not(:empty){padding:10px 12px}
+</style>
+<div class="scrim\" id="scrim" data-act="closeall"></div>
+<aside class="drawer" id="drawer" aria-label="Cart"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{maximumFractionDigits:2});
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
+
+/* ---------- illustrations (stand-ins for farm photos) ---------- */
+const W=(inner,vb)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${inner}</svg>`);
+const USER=W('<rect width="400" height="400" fill="#dfe8df"/><circle cx="200" cy="160" r="70" fill="#9aab9a"/><path d="M60 400q0-150 140-150t140 150z" fill="#9aab9a"/>','0 0 400 400');
+const img=src=>{if(!src)return USER;if(String(src).startsWith('art:'))return ART(src.slice(4));return src};
+const ART=k=>k==='user'?USER:'img/'+k+'.jpg';
+
+/* ---------- icons ---------- */
+const I={
+ leaf:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f6b3a"/><path d="M26.75 12.96A10.5 10.5 0 1 0 30.5 21H21" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.4 13.2C26.2 8 29.6 5.2 35 5.2c.2 5.4-3 8.4-8.6 8z" fill="#9be07f"/><path d="M27.2 12.4 32.6 7.6" stroke="#1f6b3a" stroke-width="1.1" stroke-linecap="round"/></svg>',
+ globe:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f6b3a"/><path d="M26.75 12.96A10.5 10.5 0 1 0 30.5 21H21" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.4 13.2C26.2 8 29.6 5.2 35 5.2c.2 5.4-3 8.4-8.6 8z" fill="#9be07f"/><path d="M27.2 12.4 32.6 7.6" stroke="#1f6b3a" stroke-width="1.1" stroke-linecap="round"/></svg>',
+ cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+ burger:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/></svg>',
+ x:'<svg viewBox="0 0 24 24"><path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L5 21H1.8l7.5-8.6L1.4 3H8l4.5 5.7zM16.7 19.2h1.8L7.3 4.7H5.4z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>',
+ li:'<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM10 9.5h3.8v1.6c.5-1 1.9-1.9 3.8-1.9 4 0 4.4 2.6 4.4 6v5.3h-4v-4.7c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.8h-4z"/></svg>'
+};
+const vine=cls=>`<svg class="vine ${cls}" viewBox="0 0 300 300" fill="none" stroke="#66bb6a" stroke-width="2" aria-hidden="true"><path d="M10 20c60 10 90 50 110 100s60 90 150 100"/><path d="M40 26c10-20 30-22 40-12-14 14-30 16-40 12zM88 60c18-16 38-12 44 2-18 10-34 8-44-2zM112 110c-20-8-26-28-16-38 14 10 18 26 16 38zM140 150c20-6 38 4 40 18-20 4-36-2-40-18zM190 190c4-20 22-30 36-22-6 18-20 26-36 22zM230 210c18 10 22 30 10 38-14-10-16-26-10-38z"/><path d="M20 80c40 20 50 60 40 110M30 120c14-6 26 2 26 14-14 2-24-4-26-14zM50 170c-14-4-20-16-12-24 10 6 14 14 12 24z"/></svg>`;
+const vines=()=>vine('tl')+vine('br')+vine('tr')+vine('bl');
+
+/* ---------- data store ---------- */
+const DBKEY='gt_db_v2';
+let db=LS.get(DBKEY,null);
+/* When the site runs on XAMPP (PHP + MySQL), SERVER is true and the
+   database in /database/greentech_db.sql is used through /api/*.php.
+   Opened any other way, it falls back to saving in this browser. */
+let SERVER=false;
+async function api(path,body){const r=await fetch('api/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:body?JSON.stringify(body):undefined});
+ let d;try{d=await r.json()}catch(e){throw {error:'Server error ('+r.status+')'}}if(!r.ok||d.error)throw d;return d}
+async function sync(){const d=await api('bootstrap.php');if(!d.server)throw {error:'no server'};
+ const guest=(db&&db.server&&db.carts.guest)||LS.get('gt_guest_cart',[]);
+ db={v:2,server:true,users:d.users.slice(),products:d.products,orders:d.orders,carts:{guest},subs:[],seq:0};
+ if(d.me){const i=db.users.findIndex(u=>u.id===d.me.id);if(i>-1)db.users[i]=d.me;else db.users.push(d.me);db.carts[d.me.id]=d.cart}
+ me=d.me?user(d.me.id):null}
+let cartT;
+const pushCartNow=()=>{clearTimeout(cartT);return api('cart.php',{items:cart()})};
+const pushCart=()=>{clearTimeout(cartT);cartT=setTimeout(()=>pushCartNow().catch(e=>toast(e.error||'Could not save your cart')),400)};
+const mergeGuest=()=>{const gc=db.carts.guest||[];if(!gc.length||!me)return;const c=cart();gc.forEach(g=>{const it=c.find(i=>i.id===g.id);if(it)it.qty+=g.qty;else c.push(g)});db.carts.guest=[]};
+const save=()=>{if(SERVER){LS.set('gt_guest_cart',db.carts.guest||[]);if(me)pushCart();return}if(!LS.set(DBKEY,db))toast('Storage is full — changes may not be kept')};
+const mkSalt=()=>Array.from(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(12)):[...Array(12)].map(()=>Math.random()*256|0)).map(b=>b.toString(16).padStart(2,'0')).join('');
+async function hashPw(pw,salt){const data=new TextEncoder().encode(salt+':'+pw);try{const b=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of data)h=((h*33)^c)>>>0;return 'djb2-'+h.toString(16)}}
+async function seed(){
+ if(db&&db.v===2)return;
+ db={v:2,users:[],products:[],orders:[],carts:{},subs:[],seq:1040};
+ const mk=async(u,pw)=>{const salt=mkSalt();db.users.push({...u,salt,hash:await hashPw(pw,salt)})};
+ await mk({id:'f1',role:'Farmer',name:'John Dela Cruz',email:'john@greentech.ph',phone:'09171234567',location:'Valencia City, Bukidnon',photo:'art:john',status:'Active',joined:'2016-03-12',bio:"John is a veteran farmer from Bukidnon who specializes in regenerative agriculture. By using natural composting and crop rotation, he ensures the soil stays nutrient-rich without the use of harsh chemical fertilizers. He is a passionate advocate for 'ugly produce' education—proving to customers that a scarred tomato tastes just as sweet as a perfect one.",pay:[{type:'GCash',last4:'4821'},{type:'Landbank',last4:'1190'}]},'farmer123');
+ await mk({id:'f2',role:'Farmer',name:'Maria Santos',email:'maria@greentech.ph',phone:'09181112222',location:'Malaybalay City, Bukidnon',photo:'art:maria',status:'Active',joined:'2019-06-02',bio:'Maria grows highland fruits, root crops and heirloom rice on her family farm near Malaybalay. Fruit that is too ripe for the market goes to local juice makers, so nothing from the field goes to waste.',pay:[{type:'GCash',last4:'7710'}]},'farmer123');
+ await mk({id:'f3',role:'Farmer',name:'Ramon Bautista',email:'ramon@greentech.ph',phone:'09193334444',location:'Valencia City, Bukidnon',photo:'art:ramon',status:'Inactive',joined:'2022-01-20',bio:'Ramon plants sweet corn, potatoes and asparagus in rotation, and sells his odd-shaped harvest at a discount instead of throwing it away.',pay:[{type:'Landbank',last4:'5532'}]},'farmer123');
+ await mk({id:'c1',role:'Customer',name:'Ana Reyes',email:'ana@greentech.ph',phone:'09205556666',location:'Cagayan de Oro City, Misamis Oriental',photo:'art:ana',status:'Active',joined:'2025-08-15'},'customer123');
+ const P=(id,f,name,cat,tag,price,unit,stock,art,desc,old,d)=>({id,farmerId:f,name,category:cat,tag,price,old:old||null,unit,stock,img:'art:'+art,desc,created:d});
+ db.products=[
+  P('p1','f1','Organic Lettuce','Vegetables','Fresh',60,'kg',12,'lettuce','Crisp lettuce grown in composted raised beds and harvested the morning it ships.',0,'2026-12-10'),
+  P('p2','f1','Fresh Cucumbers','Vegetables','Fresh',55,'kg',20,'cucumber','Crisp, thin-skinned cucumbers picked young. Great for salads and ensalada.',0,'2026-12-12'),
+  P('p3','f1','Vegetable Seedling Tray','Eco Products','Eco Product',80,'tray',15,'seedling','Hardy vegetable seedlings in a reusable tray. Grow your own greens at home.',0,'2026-12-05'),
+  P('p4','f1','Mixed Veggie Crate','Vegetables','Fresh',350,'crate',6,'crate','A weekly mix of whatever is best on John’s farm: tomatoes, peppers, beans, carrots and more.',0,'2026-12-14'),
+  P('p5','f1','Scarred Tomatoes','Vegetables','Ugly Produce',42,'kg',15,'tomato','Wind-scarred skins, same sweet flesh. Perfect for sauces and salsa.',60,'2026-12-15'),
+  P('p6','f2','Sweet Carrots','Vegetables','Fresh',70,'kg',18,'carrot','Highland carrots pulled from cool Malaybalay soil. Crunchy and sweet.',0,'2026-12-09'),
+  P('p7','f2','Carabao Mango','Fruits','Fresh',120,'kg',10,'mango','Golden, fiberless mangoes picked at full ripeness.',0,'2026-12-11'),
+  P('p8','f2','Lakatan Banana','Fruits','Fresh',80,'bunch',0,'banana','Sweet, fragrant lakatan bananas, about 12 per bunch.',0,'2026-12-01'),
+  P('p9','f2','Dinorado Rice','Grains & Rice','Fresh',65,'kg',50,'ricebag','Aromatic heirloom rice, milled in small batches.',0,'2026-12-03'),
+  P('p10','f3','Sweet Corn','Grains & Rice','Fresh',15,'ear',40,'corn','Yellow sweet corn — boil, grill or add to soup.',0,'2026-12-08'),
+  P('p11','f1','Veggie Compost','Eco Products','Eco Product',150,'sack',14,'compost','Rich compost made from unsold vegetables. Feeds your garden, keeps food out of landfill.',0,'2026-12-13'),
+  P('p12','f3','Organic Potatoes','Vegetables','Fresh',75,'kg',22,'potato','Earthy, floury potatoes from Valencia. Perfect for fries, mash and nilaga.',0,'2026-12-06'),
+  P('p13','f2','Ugly Avocados','Fruits','Ugly Produce',84,'kg',8,'avocado','Scuffed skins, creamy inside. Perfect for shakes and guacamole.',120,'2026-12-16'),
+  P('p14','f3','Green Asparagus','Vegetables','Fresh',180,'kg',12,'asparagus','Tender spears cut the morning they ship. Quick to grill or stir-fry.',0,'2026-12-04')
+ ];
+ db.orders=[{id:'GT-1039-1',group:'GT-1039',customerId:'c1',farmerId:'f1',items:[{pid:'p1',name:'Organic Lettuce',price:60,qty:2,unit:'kg',img:'art:lettuce'},{pid:'p5',name:'Scarred Tomatoes',price:42,qty:1,unit:'kg',img:'art:tomato'}],subtotal:162,fee:50,total:212,delivery:{name:'Ana Reyes',phone:'09205556666',address:'Cagayan de Oro City',mode:'Delivery'},pay:'GCash',status:'Preparing',date:'2026-12-16'}];
+ save();
+}
+
+/* ---------- session & cart ---------- */
+let me=null;
+const loadMe=()=>{let ss=null;try{ss=sessionStorage.getItem('gt_session')}catch(e){}const id=LS.get('gt_session',null)||ss;me=db.users.find(u=>u.id===id)||null};
+const user=id=>db.users.find(u=>u.id===id);
+const first=n=>String(n||'').split(' ')[0];
+const city=l=>String(l||'').split(',')[0];
+const prod=id=>db.products.find(p=>p.id===id);
+const ckey=()=>me?me.id:'guest';
+const cart=()=>db.carts[ckey()]||(db.carts[ckey()]=[]);
+const cartCount=()=>cart().reduce((a,i)=>a+i.qty,0);
+const STEPS=['Pending','Preparing','Out for Delivery','Delivered'];
+const FEE=50;
+
+function addToCart(id,qty){const p=prod(id);if(!p||p.stock<=0)return;const c=cart();const it=c.find(i=>i.id===id);const cur=it?it.qty:0;const n=Math.min(p.stock,cur+qty);if(n===cur){toast('Only '+p.stock+' '+p.unit+' in stock');return}
+ if(it)it.qty=n;else c.push({id,qty:n});save();badges();toast(`Added ${n-cur} ${p.unit} of ${p.name} to cart`)}
+let lastN=null;
+function badges(){const n=cartCount();document.querySelectorAll('.badge').forEach(b=>{b.textContent=n||'';b.dataset.n=n;if(lastN!==null&&n>lastN){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}});lastN=n}
+const MOTION=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window;
+const io=MOTION?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+function reveal(root=document){if(!io)return;let i=0;root.querySelectorAll('.split,.stag figure,.over,.feat article,.pc,.fcard,.gcard,.ord,.prow,.ptitle,.shead,.cats').forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');el.style.transitionDelay=((i++%4)*90)+'ms';io.observe(el)})}
+
+/* ---------- routing ---------- */
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'home';if(h.startsWith('product-'))return{name:'product',id:h.slice(8)};if(h.startsWith('farmer-'))return{name:'farmer',id:h.slice(7)};return{name:h}};
+const AUTH=['signin','signup','forgot'];
+let shopF={q:'',cat:'All',max:400,loc:'All',sort:'new',stock:false};
+
+function navHTML(r){
+ const act={home:'home',about:'about',shop:'shop',product:'shop',checkout:'shop',success:'shop',farmers:'farmers',farmer:'farmers',contact:'contact'}[r.name]||'';
+ const L=[['home','Home'],['about','About'],['shop','Shop'],['farmers','Farmers'],['contact','Contact']].map(([h,t])=>`<a href="#${h}" class="${act===h?'on':''}">${t}</a>`).join('');
+ const right=me?`<button class="cartbtn" data-act="cart" aria-label="Open cart">${I.cart}<b class="badge"></b></button>
+  <div class="me"><button class="mebtn" data-act="dd" aria-haspopup="true"><img class="av" src="${img(me.photo)}" alt=""><span>${esc(first(me.name))}</span>▾</button>
+  <div class="dd" id="dd"><a href="#profile">My Profile</a><a href="#${me.role==='Farmer'?'myorders':'orders'}">My Orders</a>${me.role==='Farmer'?'<hr><a href="#my-products">My Products</a><a href="#orders">Orders</a>':''}<hr><button data-act="logout">Logout</button></div></div>`
+  :`<a href="#signin" class="login">Login</a><a href="#signup" class="pill out sm">Sign Up</a>`;
+ return `<header class="nav" id="nav"><div class="wrap"><a href="#home" class="logo">${I.leaf}<span class="wm">Green<em>Tech</em></span></a><nav class="menu" aria-label="Main">${L}</nav><div class="right">${right}<button class="burger" data-act="burger" aria-label="Menu">${I.burger}</button></div></div></header>`;
+}
+
+function footerHTML(){
+ const cols={Company:[['About Us','#about'],['Our Farmers','#farmers'],['Contact','#contact'],['Become a Farmer','#signup']],Resources:[['Ugly Produce','#shop'],['Eco Products','#shop'],['Farmer Profiles','#farmers'],['Forgot Password','#forgot']],Services:[['Shop Produce','#shop'],['Fast Delivery','#home'],['Farm Pickup','#shop'],['Order Tracking','#orders']],Support:[['My Account','#profile'],['My Cart','#shop'],['Sign In','#signin'],['Create Account','#signup']]};
+ return `<footer id="contact"><div class="wrap"><div class="ft"><div><a href="#home" class="logo">${I.leaf}<span class="wm">Green<em>Tech</em></span></a><p>Connecting families with local Bukidnon farmers — fresh harvests to your table, and unsold vegetables turned into sustainable, eco-friendly products.</p>
+ <div class="soc"><a href="https://facebook.com" aria-label="Facebook">${I.fb}</a><a href="https://x.com" aria-label="X">${I.x}</a><a href="https://instagram.com" aria-label="Instagram">${I.ig}</a><a href="https://linkedin.com" aria-label="LinkedIn">${I.li}</a></div></div>
+ <div class="cols">${Object.entries(cols).map(([h,ls])=>`<div><h4>${h}</h4>${ls.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</div>`).join('')}</div></div>
+ <div class="touch"><div><h3>Get In Touch!</h3><form class="sub" data-form="sub"><input type="email" id="ft-email" placeholder="Your email address" aria-label="Email" required><button class="pill green">Send</button></form><p class="okmsg" data-ok></p></div>
+ <div class="info"><div><b>Address</b>Valencia City, Bukidnon, Philippines</div><div><b>Phone</b>+63 917 123 4567</div><div><b>Email</b>hello@greentech.ph</div></div></div>
+ <div class="copy"><span>© ${new Date().getFullYear()} GREENTECH. All rights reserved.</span><span>Sample farmers, products and contact details. Photos from Unsplash.</span></div></div></footer>`;
+}
+
+/* ---------- pages ---------- */
+const PAGES={};
+PAGES.home=()=>`
+<section class="hero"><div class="wrap"><h1 aria-label="GreenTech"><span class="hw g">GREEN</span><span class="hw t">TECH</span></h1><a href="#shop" class="pill dark go">Get Started <span class="arr">→</span></a>
+<div class="bwrap"><img class="banner" src="${ART('field')}" alt="Sunset over a farm field"></div></div></section>
+<section class="sec" id="about"><div class="wrap"><div class="split"><h2>Fresh From Farm To Table</h2><p>Every harvest on GREENTECH comes straight from local growers in Bukidnon — picked days, not weeks, before it reaches you. What doesn’t sell becomes compost, chips and woven goods, so good food never goes to waste.</p></div>
+<div class="stag">${[['integ','Farm Integration'],['harvest','Farming & Agricultural Services'],['smart','Smart Farming Solutions'],['support','Supporting Agriculture']].map(([a,t])=>`<figure><img src="${ART(a)}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div></div></section>
+<section class="wrap"><div class="over collab"><img src="${ART('rows')}" alt="Rows of crops leading to the horizon"><div><h2>Collaborate And Learn From Industry Experts And Enthusiasts</h2><div class="row"><a href="#farmers">Meet our farmers</a><a href="#signup" class="pill white">Join Now →</a></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="split"><h2>Supporting Local Farmers, Serving Healthy Communities</h2><p>Buying here pays farmers a fair price directly, keeps money in local towns and puts seasonal, chemical-light food on more family tables.</p></div>
+<div class="feat">${[['farmers','Direct From Farmers','Order from the people who grow your food. No middlemen, fair prices.'],['seasonal2','Fresh & Seasonal Stocks','Stock updates daily with what is in season and ready to harvest.'],['truck','Fast & Reliable Delivery','Our green trucks bring your order to your door, or pick it up at the farm.']].map(([a,t,d])=>`<article><img src="${ART(a)}" alt=""><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')}</div></div></section>
+<section class="wrap" style="padding-bottom:84px"><div class="over news"><img src="${ART('grains')}" alt="Hands holding harvested grains"><div><h2>Stay Updated With Fresh Harvests</h2><form class="sub" data-form="sub"><input type="email" id="nl-email" placeholder="Enter your email" aria-label="Email" required><button class="pill dark">Subscribe</button></form><p class="okmsg" data-ok></p></div></div></section>`;
+
+PAGES.farmers=()=>{const fs=db.users.filter(u=>u.role==='Farmer');return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">Our farmers</h1>
+<div class="fgrid">${fs.map(f=>`<a class="fcard" href="#farmer-${esc(f.id)}"><img src="${img(f.photo)}" alt=""><div><h3>${esc(f.name)}</h3><p><span class="dot ${f.status==='Active'?'on':''}"></span> ${esc(f.status)} · ${esc(city(f.location))}</p><p>${db.products.filter(p=>p.farmerId===f.id).length} products</p></div></a>`).join('')}</div></div></section>`};
+
+PAGES.farmer=r=>{const f=user(r.id);if(!f||f.role!=='Farmer')return notFound();
+ const yrs=Math.max(0,Math.floor((Date.now()-new Date(f.joined).getTime())/31557600000));
+ const joined=yrs>=1?`Joined ${yrs} year${yrs>1?'s':''} ago`:'Joined this year';
+ const ps=db.products.filter(p=>p.farmerId===f.id).slice(0,4);
+ return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">Farmer profiles</h1>
+<div class="pgrid"><article class="gcard"><div class="ptop"><div><img class="pphoto" src="${img(f.photo)}" alt="${esc(f.name)}"><div class="pname">${esc(first(f.name))}’s Profile <small><span class="dot ${f.status==='Active'?'on':''}"></span>${esc(f.status)}</small></div></div>
+<div style="display:flex;flex-direction:column;justify-content:center"><p class="bio">${esc(f.bio||'')}</p><div class="meta">${joined}<br>${esc(f.location)}</div></div></div>
+<div class="divider"></div>
+<div class="thumbs">${ps.length?ps.map(p=>`<a href="#product-${esc(p.id)}" title="${esc(p.name)}"><img src="${img(p.img)}" alt="${esc(p.name)}"></a>`).join(''):'<p style="grid-column:1/-1;color:#6b6b6b">No products posted yet.</p>'}</div>
+${me&&me.id===f.id?'<p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="pill dark sm" href="#my-products">Manage my products</a><a class="pill out sm" href="#orders">View orders</a></p>':''}</article>
+<aside class="gcard pay"><div class="payh"><h3>Pay accounts</h3><button class="icon" data-act="paysearch" aria-label="Search pay accounts">${I.search}</button></div>
+<input class="paysearch" id="paysearch" placeholder="Search accounts" hidden aria-label="Search pay accounts"><div class="divider" style="margin:16px 0 4px;height:3px"></div>
+<ul class="payl" id="payl">${(f.pay||[]).map(p=>`<li data-n="${esc(p.type.toLowerCase())}">${payIcon(p.type)}<div><strong>${esc(p.type)}</strong><small>****/****/****</small></div></li>`).join('')||'<li>No pay accounts.</li>'}</ul></aside></div></div></section>`};
+const payIcon=t=>t==='GCash'?'<span class="pi gcash"><b>G</b></span>':t==='Landbank'?'<span class="pi lb">LBP</span>':'<span class="pi cod">COD</span>';
+
+const authShell=inner=>`<section class="auth"><a href="#home" class="alogo" aria-label="GreenTech home">${I.globe}<span class="wm">Green<em>Tech</em></span><small>Farm to table</small></a>
+<div class="agrid"><div class="left"><div class="collage"><img class="c1" src="${ART('rice')}" alt="Farmer holding harvested rice"><img class="c2" src="${ART('terrace')}" alt="Farmer carrying a sack on rice terraces"><img class="c3" src="${ART('grainsc')}" alt="Hands holding grains"><img class="c4" src="${ART('winnow')}" alt="Farmer winnowing rice"></div>
+<p class="tagline">GreenTech turns<br>unsold vegetables into sustainable<br>eco-friendly products.</p></div>
+<div>${inner}<p class="tagline atag2">GreenTech turns unsold vegetables into sustainable eco-friendly products.</p></div></div></section>`;
+const fin=(id,ph,type='text',extra='')=>`<div><input class="ain" id="${id}" name="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" ${extra}><small class="err" data-err="${id}"></small></div>`;
+
+PAGES.signin=()=>authShell(`<form class="sucard" data-form="signin" novalidate>
+<h2>Welcome back</h2><p class="lead">Log in to shop fresh harvests or manage your farm.</p>
+${sf('li-email','Email','email','autocomplete="email"','you@example.com')}
+<div class="sf"><div class="lrow"><label for="li-pass">Password</label><a href="#forgot" class="fgt">Forgot password?</a></div>
+<div class="pw"><input id="li-pass" name="li-pass" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" data-act="eye" aria-label="Show password">Show</button></div><small class="err" data-err="li-pass"></small></div>
+<label class="rem"><input type="checkbox" id="li-rem" checked> Keep me logged in</label>
+<button class="bluebtn">Log in</button>
+<div class="or"><span>New to GreenTech?</span></div>
+<a class="whitebtn" href="#signup">Create new account</a>
+<div class="demo2"><span>Try a demo account</span><div><button type="button" data-act="demo" data-e="john@greentech.ph" data-p="farmer123">Farmer · John</button><button type="button" data-act="demo" data-e="ana@greentech.ph" data-p="customer123">Customer · Ana</button></div></div></form>`);
+
+PAGES.forgot=()=>authShell(`<form class="sucard" data-form="forgot" novalidate>
+<h2>Reset your password</h2><p class="lead">Enter the email on your account and we’ll send you a reset link.</p>
+${sf('fg-email','Email','email','autocomplete="email"','you@example.com')}
+<button class="bluebtn">Send reset link</button><p class="amsg" id="fg-msg"></p><p class="alt"><a href="#signin">← Back to log in</a></p></form>`);
+
+let signRole='Customer';
+const sf=(id,label,type='text',extra='',ph='')=>`<div class="sf"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" ${extra}><small class="err" data-err="${id}"></small></div>`;
+const ROLE_IC={Customer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',Farmer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z"/><path d="M5 21h14"/></svg>'};
+const roleCard=(r,t,d)=>`<button type="button" class="rolec ${signRole===r?'on':''}" data-act="role" data-v="${r}" aria-pressed="${signRole===r}"><span class="ric">${ROLE_IC[r]}</span><b>${t}</b><small>${d}</small></button>`;
+PAGES.signup=()=>authShell(`<form class="sucard" data-form="signup" novalidate>
+<h2>Create your account</h2><p class="lead">Join GreenTech to buy fresh harvests or sell your own.</p>
+<p class="sech">I want to…</p>
+<div class="rolecs" role="group" aria-label="Account type">${roleCard('Customer','Buy produce','Shop fresh harvests and eco products')}${roleCard('Farmer','Sell my harvest','Post products and manage orders')}</div>
+<p class="sech">Account details</p>
+${sf('su-name','Full name','text','autocomplete="name"','Juan Dela Cruz')}
+<div class="g2">${sf('su-email','Email','email','autocomplete="email"','you@example.com')}${sf('su-phone','Phone number','tel','autocomplete="tel"','09XX XXX XXXX')}</div>
+${sf('su-loc','Location','text','autocomplete="address-level2"','City, Province')}
+<div class="g2">${sf('su-pass','Password','password','autocomplete="new-password"','At least 8 characters')}${sf('su-pass2','Confirm password','password','autocomplete="new-password"','Re-enter password')}</div>
+<div id="farmx" ${signRole==='Farmer'?'':'hidden'}>
+<p class="sech">Farm profile</p>
+<div class="phup"><img id="su-prev" src="${USER}" alt=""><div><label class="upbtn"><input type="file" id="su-photo" accept="image/*"><span id="su-photo-l">Upload profile photo</span></label><small class="hint">JPG or PNG. Shown on your farmer profile.</small><small class="err" data-err="su-photo"></small></div></div>
+<div class="sf"><label for="su-bio">Short bio</label><textarea id="su-bio" maxlength="500" placeholder="What do you grow, and how do you farm?"></textarea><small class="err" data-err="su-bio"></small></div>
+<div class="g2"><div class="sf"><label for="su-paytype">Payment account</label><select id="su-paytype"><option value="">Choose…</option><option>GCash</option><option>Landbank</option></select><small class="err" data-err="su-paytype"></small></div>
+${sf('su-acct','Account number','text','inputmode="numeric" autocomplete="off"','10–16 digits')}</div>
+<small class="hint lock">Your account number is stored securely and always shown masked.</small></div>
+<button class="bluebtn" id="su-btn">Create ${signRole==='Farmer'?'farmer':'customer'} account</button>
+<p class="alt">Already have an account? <a href="#signin">Log in</a></p></form>`);
+
+/* shop */
+const LOCS=()=>[...new Set(db.users.filter(u=>u.role==='Farmer').map(u=>city(u.location)))];
+const tagHTML=p=>p.tag==='Ugly Produce'?`<span class="tag ugly">Ugly Produce${p.old?' -'+Math.round((1-p.price/p.old)*100)+'%':''}</span>`:p.tag==='Eco Product'?'<span class="tag eco">Eco Product</span>':'<span class="tag">Fresh</span>';
+const stepper=(id,max,q=1)=>`<div class="step" data-id="${esc(id)}" data-max="${max}"><button type="button" data-act="dec" aria-label="Less">–</button><span>${q}</span><button type="button" data-act="inc" aria-label="More">+</button></div>`;
+function pcard(p){const f=user(p.farmerId)||{};const out=p.stock<=0;
+ return `<article class="pc"><a href="#product-${esc(p.id)}" class="pimg"><img src="${img(p.img)}" alt="${esc(p.name)}" loading="lazy">${tagHTML(p)}</a><div class="pb">
+<a href="#product-${esc(p.id)}" class="pn">${esc(p.name)}</a><div class="pr">${peso(p.price)} / ${esc(p.unit)}${p.old?`<s>${peso(p.old)}</s>`:''}</div>
+<a class="frow" href="#farmer-${esc(f.id)}"><img src="${img(f.photo)}" alt="">by ${esc(first(f.name))} • ${esc(city(f.location))}</a>
+<div class="stk">${out?'Out of stock':`${p.stock} ${esc(p.unit)} left`}</div>
+<div class="buy">${out?'<button class="pill sold" disabled>Sold Out</button>':stepper(p.id,p.stock)+`<button class="pill dark" data-act="add" data-id="${esc(p.id)}">Add to Cart</button>`}</div></div></article>`}
+function filtered(){const f=shopF,q=f.q.trim().toLowerCase();let l=db.products.filter(p=>{const u=user(p.farmerId)||{};
+ if(f.cat==='Ugly Produce'?p.tag!=='Ugly Produce':f.cat!=='All'&&p.category!==f.cat)return false;
+ if(p.price>f.max)return false;if(f.loc!=='All'&&city(u.location)!==f.loc)return false;if(f.stock&&p.stock<=0)return false;
+ if(q&&!(p.name+' '+p.desc+' '+p.category+' '+p.tag+' '+(u.name||'')).toLowerCase().includes(q))return false;return true});
+ l.sort(f.sort==='low'?(a,b)=>a.price-b.price:f.sort==='high'?(a,b)=>b.price-a.price:(a,b)=>String(b.created).localeCompare(String(a.created)));return l}
+const gridHTML=()=>{const l=filtered();return l.length?l.map(pcard).join(''):'<div class="empty">No products match your filters. Try another category or a higher price.</div>'};
+const maxPrice=()=>Math.max(100,...db.products.map(p=>p.price));
+PAGES.shop=()=>{const mx=maxPrice();if(shopF.max>mx||shopF.max<0)shopF.max=mx;
+ return `<section class="leafy">${vines()}<div class="wrap">
+<div class="shead"><div><h1 class="ptitle">Shop</h1><p>Fresh harvests and eco-friendly products, straight from local farmers</p></div>
+<div class="stools"><label class="search">${I.search}<input id="sq" type="search" placeholder="Search products" value="${esc(shopF.q)}" aria-label="Search products"></label><button class="cartbtn" data-act="cart" aria-label="Open cart">${I.cart}<b class="badge"></b></button></div></div>
+<div class="cats" role="group" aria-label="Categories">${['All','Vegetables','Fruits','Grains & Rice','Eco Products','Ugly Produce'].map(c=>`<button data-act="cat" data-v="${c}" class="${shopF.cat===c?'on':''}">${c==='Ugly Produce'?'Ugly Produce (discounted)':c}</button>`).join('')}</div>
+<button class="pill dark fbtn" data-act="filter" style="margin-bottom:16px">Filter</button>
+<div class="sgrid"><aside class="side" id="side"><div class="sideclose"><b>Filters</b><button class="x" data-act="closeall" aria-label="Close filters">×</button></div>
+<div class="blk"><h4>Price range</h4><input type="range" id="fmax" min="0" max="${mx}" step="5" value="${shopF.max}" aria-label="Maximum price"><div class="rng"><span>₱0</span><span id="fmaxl">up to ${peso(shopF.max)}</span></div></div>
+<div class="blk"><h4>Location</h4><select id="floc" aria-label="Location"><option>All</option>${LOCS().map(l=>`<option ${shopF.loc===l?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
+<div class="blk"><h4>Sort by</h4><select id="fsort" aria-label="Sort by"><option value="new" ${shopF.sort==='new'?'selected':''}>Newest</option><option value="low" ${shopF.sort==='low'?'selected':''}>Price low to high</option><option value="high" ${shopF.sort==='high'?'selected':''}>Price high to low</option></select></div>
+<div class="blk"><label class="chk"><input type="checkbox" id="fstock" ${shopF.stock?'checked':''}> In stock only</label></div>
+<button class="pill out sm" data-act="reset" style="margin-top:18px;width:100%">Reset filters</button></aside>
+<div class="grid4" id="grid">${gridHTML()}</div></div></div></section>`};
+
+PAGES.product=r=>{const p=prod(r.id);if(!p)return notFound();const f=user(p.farmerId)||{};const out=p.stock<=0;
+ const views=['50% 50%','20% 30%','80% 40%','50% 85%'];
+ return `<section class="leafy">${vines()}<div class="wrap"><a href="#shop" class="back">← Back to Shop</a>
+<div class="det gcard"><div><div style="overflow:hidden;border-radius:30px"><img class="main" id="mainimg" src="${img(p.img)}" alt="${esc(p.name)}"></div><div class="ovals">${views.map((v,i)=>`<button data-act="view" data-v="${v}" class="${i?'':'on'}" aria-label="View ${i+1}"><img src="${img(p.img)}" alt="" style="object-position:${v};transform:scale(${i?1.6:1})"></button>`).join('')}</div></div>
+<div class="dinfo">${tagHTML(p)}<h1>${esc(p.name)}</h1><div class="pr">${peso(p.price)} / ${esc(p.unit)}${p.old?`<s>${peso(p.old)}</s>`:''}</div>
+<p>${esc(p.desc)}</p><p class="stk">${out?'Out of stock':`${p.stock} ${esc(p.unit)} left`} · ${esc(p.category)}</p>
+<div class="fmini"><img src="${img(f.photo)}" alt=""><div><b>${esc(f.name)}</b><div style="font-size:14px"><span class="dot ${f.status==='Active'?'on':''}"></span> ${esc(f.status)} · ${esc(city(f.location))}</div></div><a class="v" href="#farmer-${esc(f.id)}">View Profile</a></div>
+<div class="dbuy">${out?'<button class="pill sold" disabled>Sold Out</button>':stepper(p.id,p.stock)+`<button class="pill dark" data-act="add" data-id="${esc(p.id)}">Add to Cart</button><button class="pill green" data-act="buynow" data-id="${esc(p.id)}">Buy Now</button>`}</div></div></div></div></section>`};
+
+function drawerHTML(){const c=cart().filter(i=>prod(i.id));const sub=c.reduce((a,i)=>a+prod(i.id).price*i.qty,0);
+ return `<div class="dh"><h3>Your Cart</h3><button class="x" data-act="closeall" aria-label="Close cart">×</button></div>
+<div class="citems">${c.length?c.map(i=>{const p=prod(i.id),f=user(p.farmerId)||{};return `<div class="ci"><img src="${img(p.img)}" alt=""><div><b>${esc(p.name)}</b><small>by ${esc(first(f.name))} · ${peso(p.price)}/${esc(p.unit)}</small><div style="margin-top:6px">${stepper(p.id,p.stock,i.qty).replace('class="step"','class="step" data-cart="1"')}</div></div><div class="r"><button class="x" data-act="rm" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button><b>${peso(p.price*i.qty)}</b></div></div>`}).join(''):'<p style="text-align:center;color:#6b6b6b;padding:40px 0">Your cart is empty.<br><a href="#shop" class="pill dark sm" style="margin-top:14px" data-act="closeall">Go to Shop</a></p>'}</div>
+${c.length?`<div class="tot"><div><span>Subtotal</span><span>${peso(sub)}</span></div><div><span>Delivery fee</span><span>${peso(FEE)}</span></div><div class="big"><span>Total</span><span>${peso(sub+FEE)}</span></div><a href="#checkout" class="pill dark" data-act="closeall" style="margin-top:8px">Checkout</a></div>`:''}`}
+const openCart=()=>{$('#drawer').innerHTML=drawerHTML();$('#drawer').classList.add('open');$('#scrim').classList.add('open')};
+const refreshCart=()=>{if($('#drawer').classList.contains('open'))$('#drawer').innerHTML=drawerHTML();badges()};
+
+let coMode='Delivery',coPay='GCash';
+PAGES.checkout=()=>{if(!me){pendingAfterLogin='checkout';return redirect('signin','Please log in to check out')}
+ const c=cart().filter(i=>prod(i.id));if(!c.length)return `<section class="leafy">${vines()}<div class="wrap ok"><h1>Your cart is empty</h1><p>Add some fresh produce first.</p><a class="pill dark" href="#shop">Go to Shop</a></div></section>`;
+ const sub=c.reduce((a,i)=>a+prod(i.id).price*i.qty,0),fee=coMode==='Delivery'?FEE:0;
+ return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">Checkout</h1><form class="co" data-form="checkout" novalidate><div class="gcard">
+<h3>Delivery details</h3><div class="two"><div class="fld"><label for="co-name">Full name</label><input id="co-name" value="${esc(me.name)}" autocomplete="name"><small class="err" data-err="co-name"></small></div>
+<div class="fld"><label for="co-phone">Phone</label><input id="co-phone" type="tel" value="${esc(me.phone||'')}" autocomplete="tel"><small class="err" data-err="co-phone"></small></div></div>
+<div class="fld"><label for="co-addr">Address</label><textarea id="co-addr" autocomplete="street-address" placeholder="House no., street, barangay, city">${esc(me.location||'')}</textarea><small class="err" data-err="co-addr"></small></div>
+<div class="rcards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px">${['Delivery','Pickup'].map(m=>`<label class="rc"><input type="radio" name="mode" value="${m}" ${coMode===m?'checked':''}>${m==='Delivery'?'Delivery':'Farm pickup'}</label>`).join('')}</div>
+<h3>Payment method</h3><div class="rcards">${['GCash','Landbank','Cash on Delivery'].map(m=>`<label class="rc"><input type="radio" name="pay" value="${m}" ${coPay===m?'checked':''}>${payIcon(m==='Cash on Delivery'?'COD':m)}${m}</label>`).join('')}</div></div>
+<aside class="gcard"><h3>Order summary</h3>${c.map(i=>{const p=prod(i.id);return `<div class="sumi"><span>${esc(p.name)} × ${i.qty}</span><span>${peso(p.price*i.qty)}</span></div>`}).join('')}
+<div class="tot" style="padding:14px 0 0;border-top:1px solid #ddd;margin-top:10px"><div><span>Subtotal</span><span>${peso(sub)}</span></div><div><span>Delivery fee</span><span>${peso(fee)}</span></div><div class="big"><span>Total</span><span>${peso(sub+fee)}</span></div></div>
+<button class="pill dark" style="width:100%;margin-top:18px">Place Order</button><small class="err" data-err="co-stock"></small></aside></form></div></section>`};
+
+let lastOrder=null;
+PAGES.success=()=>`<section class="leafy">${vines()}<div class="wrap ok"><div class="chkc">✓</div><h1>Order placed!</h1><p>Thank you. Your farmers are getting your order ready.</p><div class="onum">${esc(lastOrder||'')}</div><br><a href="#shop" class="pill dark">Continue Shopping</a> <a href="#orders" class="pill out">View my orders</a></div></section>`;
+
+const track=s=>`<div class="track">${STEPS.map((t,i)=>`<div class="${i<=STEPS.indexOf(s)?'on':''}">${t}</div>`).join('')}</div>`;
+const orderCard=(o,farmerView)=>{const c=user(o.customerId)||{},f=user(o.farmerId)||{};
+ return `<article class="ord"><div class="ordh"><div><b>${esc(o.id)}</b><br><small>${fmtDate(o.date)} · ${esc(o.delivery.mode)} · ${esc(o.pay)}</small></div>
+${farmerView?`<label>Status <select class="stsel" data-act-change="status" data-id="${esc(o.id)}">${STEPS.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></label>`:`<b style="color:var(--g)">${esc(o.status)}</b>`}</div>
+<div class="oitems">${o.items.map(i=>`${esc(i.name)} × ${i.qty} ${esc(i.unit)} — ${peso(i.price*i.qty)}`).join('<br>')}</div>
+<p style="margin:8px 0 0;font-size:14px">${farmerView?`Customer: <b>${esc(o.delivery.name)}</b> · ${esc(o.delivery.phone)} · ${esc(o.delivery.address)}`:`Farmer: <a href="#farmer-${esc(f.id)}" style="text-decoration:underline">${esc(f.name)}</a>`} · Total <b>${peso(o.total)}</b></p>${track(o.status)}</article>`};
+
+PAGES.profile=()=>{if(!me)return redirect('signin','Please log in first');if(me.role==='Farmer'){location.replace('#farmer-'+me.id);return ''}
+ const os=db.orders.filter(o=>o.customerId===me.id).reverse();
+ return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">My profile</h1><div class="gcard" style="margin-bottom:24px"><div class="prof"><img src="${img(me.photo)}" alt=""><div><h2>${esc(me.name)}</h2><p>${esc(me.email)} · ${esc(me.phone||'')}</p><p>${esc(me.location||'')}</p><p><span class="dot on"></span> Customer</p></div></div></div>
+<h2 style="font-size:28px;margin-bottom:16px">Order history</h2><div class="olist">${os.length?os.map(o=>orderCard(o,false)).join(''):'<div class="empty">No orders yet. <a href="#shop" style="text-decoration:underline">Start shopping</a></div>'}</div></div></section>`};
+
+PAGES.myorders=()=>{if(!me)return redirect('signin','Please log in first');const os=db.orders.filter(o=>o.customerId===me.id).reverse();
+ return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">My orders</h1><div class="olist">${os.length?os.map(o=>orderCard(o,false)).join(''):'<div class="empty">You haven’t bought anything yet. <a href="#shop" style="text-decoration:underline">Visit the Shop</a></div>'}</div></div></section>`};
+
+PAGES.orders=()=>{if(!me)return redirect('signin','Please log in first');if(me.role!=='Farmer')return PAGES.myorders();
+ const os=db.orders.filter(o=>o.farmerId===me.id).reverse();
+ return `<section class="leafy">${vines()}<div class="wrap"><h1 class="ptitle">Orders</h1><p style="margin:-14px 0 22px;color:#6b6b6b">Move each order along: Pending → Preparing → Out for Delivery → Delivered.</p><div class="olist">${os.length?os.map(o=>orderCard(o,true)).join(''):'<div class="empty">No orders yet.</div>'}</div></div></section>`};
+
+PAGES['my-products']=()=>{if(!me)return redirect('signin','Please log in first');if(me.role!=='Farmer')return redirect('home','Only farmers can manage products');
+ const ps=db.products.filter(p=>p.farmerId===me.id);
+ return `<section class="leafy">${vines()}<div class="wrap"><div class="shead"><h1 class="ptitle">My Products</h1><button class="pill dark" data-act="pedit">+ Add product</button></div>
+<div class="ptable">${ps.length?ps.map(p=>`<div class="prow"><img src="${img(p.img)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.category)} · ${esc(p.tag)} · ${peso(p.price)}/${esc(p.unit)} · ${p.stock<=0?'Sold out':p.stock+' '+esc(p.unit)+' left'}</small></div>
+<div class="acts"><a class="pill out sm" href="#product-${esc(p.id)}">View</a><button class="pill dark sm" data-act="pedit" data-id="${esc(p.id)}">Edit</button><button class="pill sm del" data-act="pdel" data-id="${esc(p.id)}">Delete</button></div></div>`).join(''):'<div class="empty">You haven’t posted any products yet.</div>'}</div></div></section>`};
+
+function productModal(id){const p=id?prod(id):{name:'',category:'Vegetables',price:'',unit:'kg',stock:'',desc:'',tag:'Fresh',old:'',img:'art:crate'};
+ const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+ $('#modal').innerHTML=`<form class="mbox" data-form="product" data-id="${esc(id||'')}" novalidate><div class="dh" style="padding:0 0 14px"><h3>${id?'Edit':'Add'} product</h3><button type="button" class="x" data-act="closeall" aria-label="Close">×</button></div>
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><img id="pm-prev" src="${img(p.img)}" alt="" style="width:84px;height:84px;border-radius:18px;object-fit:cover"><label class="upl" style="flex:1"><input type="file" id="pm-photo" accept="image/*"><span>UPLOAD PHOTO</span></label></div>
+<div class="fld"><label for="pm-name">Name</label><input id="pm-name" value="${esc(p.name)}"><small class="err" data-err="pm-name"></small></div>
+<div class="two"><div class="fld"><label for="pm-cat">Category</label>${sel('pm-cat',['Vegetables','Fruits','Grains & Rice','Eco Products'],p.category)}</div><div class="fld"><label for="pm-tag">Tag</label>${sel('pm-tag',['Fresh','Eco Product','Ugly Produce'],p.tag)}</div></div>
+<div class="two"><div class="fld"><label for="pm-price">Price (₱)</label><input id="pm-price" type="number" min="1" step="0.01" value="${esc(p.price)}"><small class="err" data-err="pm-price"></small></div><div class="fld"><label for="pm-old">Old price (₱, if discounted)</label><input id="pm-old" type="number" min="0" step="0.01" value="${esc(p.old||'')}"><small class="err" data-err="pm-old"></small></div></div>
+<div class="two"><div class="fld"><label for="pm-unit">Unit</label><input id="pm-unit" value="${esc(p.unit)}" placeholder="kg, bundle, pack"><small class="err" data-err="pm-unit"></small></div><div class="fld"><label for="pm-stock">Stock</label><input id="pm-stock" type="number" min="0" step="1" value="${esc(p.stock)}"><small class="err" data-err="pm-stock"></small></div></div>
+<div class="fld"><label for="pm-desc">Description</label><textarea id="pm-desc">${esc(p.desc)}</textarea><small class="err" data-err="pm-desc"></small></div>
+<button class="pill dark" style="width:100%">${id?'Save changes':'Add product'}</button></form>`;
+ pmImg=p.img;$('#modal').classList.add('open')}
+let pmImg=null,pendingAfterLogin=null,suPhoto=null;
+
+const notFound=()=>`<section class="leafy">${vines()}<div class="wrap ok"><h1>Page not found</h1><p>That page doesn’t exist.</p><a class="pill dark" href="#home">Go home</a></div></section>`;
+function redirect(to,msg){setTimeout(()=>{if(msg)toast(msg);location.hash='#'+to},0);return ''}
+
+/* ---------- render ---------- */
+function render(){
+ const r=route();const auth=AUTH.includes(r.name);
+ const body=(PAGES[r.name==='about'||r.name==='contact'?'home':r.name]||notFound)(r);
+ $('#app').innerHTML=(auth?'':navHTML(r))+`<main>${body}</main>`+footerHTML();
+ closeAll();badges();reveal();
+ if(r.name==='about'||r.name==='contact'){const el=document.getElementById(r.name);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+ document.title=({home:'GREENTECH',shop:'Shop — GREENTECH',signin:'Log in — GREENTECH',signup:'Sign up — GREENTECH',farmer:'Farmer profile — GREENTECH'}[r.name])||'GREENTECH';
+}
+function closeAll(){['#drawer','#scrim','#modal','#side','#dd'].forEach(s=>{const e=$(s);if(e)e.classList.remove('open')});const n=$('#nav');if(n)n.classList.remove('open')}
+
+/* ---------- validation ---------- */
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function showErr(form,errs){form.querySelectorAll('.err').forEach(e=>e.textContent='');let firstBad=null;
+ for(const [k,m] of Object.entries(errs)){const e=form.querySelector(`[data-err="${k}"]`);if(e)e.textContent=m;if(!firstBad)firstBad=document.getElementById(k)}
+ if(firstBad&&firstBad.focus)firstBad.focus();return !Object.keys(errs).length}
+const val=id=>(document.getElementById(id)?.value||'').trim();
+
+async function resizeImage(file,max=360){return new Promise((res,rej)=>{if(!file.type.startsWith('image/'))return rej(new Error('Please choose an image file'));const fr=new FileReader();fr.onerror=()=>rej(new Error('Could not read file'));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('Could not read image'));im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+const FORMS={
+ async signin(f){const email=val('li-email').toLowerCase(),pw=document.getElementById('li-pass').value;const e={};
+  if(!email)e['li-email']='Email is required';else if(!EMAIL.test(email))e['li-email']='Enter a valid email';
+  if(!pw)e['li-pass']='Password is required';else if(pw.length<8)e['li-pass']='Password must be at least 8 characters';
+  if(!showErr(f,e))return;
+  if(SERVER){try{await api('auth.php',{action:'login',email,password:pw,remember:document.getElementById('li-rem').checked})}catch(x){return showErr(f,{[x.field||'li-pass']:x.error})}
+   await sync();mergeGuest();save();toast('Welcome back, '+first(me.name)+'!');location.hash='#'+(pendingAfterLogin||'home');pendingAfterLogin=null;render();return}
+  const u=db.users.find(x=>x.email===email);
+  if(!u||await hashPw(pw,u.salt)!==u.hash)return showErr(f,{'li-pass':'Incorrect email or password'});
+  login(u,document.getElementById('li-rem').checked);toast('Welcome back, '+first(u.name)+'!');location.hash='#'+(pendingAfterLogin||'home');pendingAfterLogin=null},
+ forgot(f){const email=val('fg-email');if(!showErr(f,!email?{'fg-email':'Email is required'}:!EMAIL.test(email)?{'fg-email':'Enter a valid email'}:{}))return;
+  $('#fg-msg').textContent='Demo only: no email is sent here. In the live app, a reset link would go to '+email+' if an account exists.'},
+ async signup(f){const e={},farmer=signRole==='Farmer';const email=val('su-email').toLowerCase(),pw=document.getElementById('su-pass').value,pw2=document.getElementById('su-pass2').value;
+  if(!val('su-name'))e['su-name']='Full name is required';
+  if(!email)e['su-email']='Email is required';else if(!EMAIL.test(email))e['su-email']='Enter a valid email';else if(db.users.some(u=>u.email===email))e['su-email']='This email is already registered';
+  const ph=val('su-phone').replace(/[\s-]/g,'');if(!ph)e['su-phone']='Phone number is required';else if(!/^(09\d{9}|\+639\d{9})$/.test(ph))e['su-phone']='Use 09XXXXXXXXX or +639XXXXXXXXX';
+  if(!val('su-loc'))e['su-loc']='Location is required';else if(!val('su-loc').includes(','))e['su-loc']='Write it as City, Province';
+  if(!pw)e['su-pass']='Password is required';else if(pw.length<8)e['su-pass']='Password must be at least 8 characters';
+  if(!pw2)e['su-pass2']='Please confirm your password';else if(pw!==pw2)e['su-pass2']='Passwords do not match';
+  if(farmer){if(!val('su-bio'))e['su-bio']='Short bio is required';if(!val('su-paytype'))e['su-paytype']='Choose GCash or Landbank';
+   const ac=val('su-acct').replace(/[\s-]/g,'');if(!ac)e['su-acct']='Account number is required';else if(!/^\d{10,16}$/.test(ac))e['su-acct']='Account number must be 10–16 digits'}
+  if(!showErr(f,e))return;
+  if(SERVER){let r;try{r=await api('auth.php',{action:'signup',role:signRole,name:val('su-name'),email,phone:ph,location:val('su-loc'),password:pw,bio:val('su-bio'),payType:val('su-paytype'),account:val('su-acct'),photo:farmer?suPhoto:null})}catch(x){return showErr(f,{[x.field||'su-email']:x.error})}
+   await sync();mergeGuest();save();suPhoto=null;toast('Account created. Welcome, '+first(me.name)+'!');location.hash=farmer?'#farmer-'+r.id:'#home';return}
+  const salt=mkSalt(),id=(farmer?'f':'c')+Date.now().toString(36);
+  const u={id,role:signRole,name:val('su-name'),email,phone:ph,location:val('su-loc'),photo:farmer&&suPhoto?suPhoto:'art:user',status:'Active',joined:today(),salt,hash:await hashPw(pw,salt)};
+  if(farmer){const ac=val('su-acct').replace(/\D/g,'');u.bio=val('su-bio');u.pay=[{type:val('su-paytype'),last4:ac.slice(-4),acctHash:await hashPw(ac,salt)}]}
+  db.users.push(u);save();login(u);suPhoto=null;toast('Account created. Welcome, '+first(u.name)+'!');location.hash=farmer?'#farmer-'+u.id:'#home'},
+ sub(f){const inp=f.querySelector('input');const ok=f.parentElement.querySelector('[data-ok]');const v=inp.value.trim().toLowerCase();
+  if(!EMAIL.test(v)){ok.textContent='Please enter a valid email.';ok.style.color='#ffb4a9';inp.focus();return}
+  if(SERVER){api('subscribe.php',{email:v}).then(()=>{ok.style.color='';ok.textContent='Thanks! '+v+' is on our fresh-harvest list.';inp.value=''}).catch(x=>{ok.textContent=x.error||'Could not subscribe.'});return}
+  if(!db.subs.includes(v)){db.subs.push(v);save()}ok.style.color='';ok.textContent='Thanks! '+v+' is on our fresh-harvest list.';inp.value=''},
+ async checkout(f){const e={};if(!val('co-name'))e['co-name']='Full name is required';const ph=val('co-phone').replace(/[\s-]/g,'');
+  if(!ph)e['co-phone']='Phone is required';else if(!/^(09\d{9}|\+639\d{9})$/.test(ph))e['co-phone']='Use 09XXXXXXXXX or +639XXXXXXXXX';
+  if(coMode==='Delivery'&&!val('co-addr'))e['co-addr']='Address is required for delivery';
+  const c=cart().filter(i=>prod(i.id));const bad=c.find(i=>prod(i.id).stock<i.qty);if(bad){const p=prod(bad.id);e['co-stock']=p.stock<=0?p.name+' just sold out — remove it from your cart.':`Only ${p.stock} ${p.unit} of ${p.name} left — lower the quantity.`}
+  if(!c.length)e['co-stock']='Your cart is empty';
+  if(!showErr(f,e))return;
+  if(SERVER){try{await pushCartNow();const r=await api('orders.php',{action:'place',name:val('co-name'),phone:ph,address:val('co-addr'),mode:coMode,pay:coPay});await sync();lastOrder=r.group;location.hash='#success'}catch(x){showErr(f,{[x.field||'co-stock']:x.error||'Could not place the order'})}return}
+  const grp='GT-'+(++db.seq);const byF={};c.forEach(i=>{const p=prod(i.id);(byF[p.farmerId]=byF[p.farmerId]||[]).push({pid:p.id,name:p.name,price:p.price,qty:i.qty,unit:p.unit,img:p.img})});
+  Object.entries(byF).forEach(([fid,items],k)=>{const sub=items.reduce((a,i)=>a+i.price*i.qty,0),fee=k===0&&coMode==='Delivery'?FEE:0;
+   db.orders.push({id:grp+'-'+(k+1),group:grp,customerId:me.id,farmerId:fid,items,subtotal:sub,fee,total:sub+fee,delivery:{name:val('co-name'),phone:ph,address:coMode==='Delivery'?val('co-addr'):'Farm pickup',mode:coMode},pay:coPay,status:'Pending',date:today()});
+   items.forEach(i=>{const p=prod(i.pid);p.stock=Math.max(0,p.stock-i.qty)})});
+  db.carts[me.id]=[];save();lastOrder=grp;location.hash='#success'},
+ async product(f){const e={};const price=parseFloat(val('pm-price')),old=val('pm-old')?parseFloat(val('pm-old')):null,stock=parseInt(val('pm-stock'),10);
+  if(!val('pm-name'))e['pm-name']='Name is required';if(!(price>0))e['pm-price']='Enter a price above 0';
+  if(old!==null&&!(old>price))e['pm-old']='Old price must be higher than the price';
+  if(!val('pm-unit'))e['pm-unit']='Unit is required';if(!(stock>=0)||String(stock)!==val('pm-stock'))e['pm-stock']='Enter a whole number, 0 or more';
+  if(!val('pm-desc'))e['pm-desc']='Description is required';if(!showErr(f,e))return;
+  if(SERVER){const id=f.dataset.id;try{await api('products.php',{action:'save',id:id||null,name:val('pm-name'),category:val('pm-cat'),tag:val('pm-tag'),price,old,unit:val('pm-unit'),stock,desc:val('pm-desc'),img:String(pmImg||'').startsWith('data:')?pmImg:null});await sync();closeAll();render();toast(id?'Product updated':'Product added to the Shop')}catch(x){showErr(f,{[x.field||'pm-name']:x.error})}return}
+  const id=f.dataset.id;const data={name:val('pm-name'),category:val('pm-cat'),tag:val('pm-tag'),price,old,unit:val('pm-unit'),stock,desc:val('pm-desc'),img:pmImg};
+  if(id)Object.assign(prod(id),data);else db.products.push({id:'p'+Date.now().toString(36),farmerId:me.id,created:today(),...data});
+  save();closeAll();render();toast(id?'Product updated':'Product added to the Shop')}
+};
+function login(u,remember){const gc=db.carts.guest||[];if(gc.length){const c=db.carts[u.id]||(db.carts[u.id]=[]);gc.forEach(g=>{const it=c.find(i=>i.id===g.id);if(it)it.qty+=g.qty;else c.push(g)});db.carts.guest=[];save()}
+ me=u;try{sessionStorage.setItem('gt_session',u.id)}catch(e){}LS.set('gt_session',remember===false?null:u.id)}
+
+/* ---------- events ---------- */
+document.addEventListener('submit',async e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;try{await FORMS[f.dataset.form](f)}finally{if(b&&b.isConnected)b.disabled=false}});
+document.addEventListener('click',e=>{
+ const dd=$('#dd');if(dd&&dd.classList.contains('open')&&!e.target.closest('.me'))dd.classList.remove('open');
+ const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+ if(a==='inc'||a==='dec'){const s=t.closest('.step'),sp=s.querySelector('span');let q=+sp.textContent+(a==='inc'?1:-1);const max=+s.dataset.max;
+  if(s.dataset.cart){const it=cart().find(i=>i.id===s.dataset.id);if(!it)return;if(q>max){toast('Only '+max+' in stock');return}if(q<1){db.carts[ckey()]=cart().filter(i=>i.id!==it.id)}else it.qty=q;save();refreshCart();return}
+  q=Math.max(1,Math.min(max,q));sp.textContent=q;return}
+ switch(a){
+  case 'add':{const s=t.parentElement.querySelector('.step');addToCart(id,s?+s.querySelector('span').textContent:1);refreshCart();break}
+  case 'buynow':{const s=t.parentElement.querySelector('.step');const p=prod(id);const q=s?+s.querySelector('span').textContent:1;const it=cart().find(i=>i.id===id);if(it)it.qty=Math.min(p.stock,Math.max(it.qty,q));else cart().push({id,qty:q});save();location.hash='#checkout';break}
+  case 'cart':openCart();break;
+  case 'closeall':closeAll();break;
+  case 'rm':db.carts[ckey()]=cart().filter(i=>i.id!==id);save();refreshCart();break;
+  case 'dd':$('#dd').classList.toggle('open');break;
+  case 'burger':$('#nav').classList.toggle('open');break;
+  case 'logout':if(SERVER){api('auth.php',{action:'logout'}).finally(()=>sync().catch(()=>{}).then(()=>{toast('You are logged out');location.hash='#home';render()}));break}me=null;LS.set('gt_session',null);try{sessionStorage.removeItem('gt_session')}catch(e){}toast('You are logged out');location.hash='#home';render();break;
+  case 'cat':shopF.cat=t.dataset.v;document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b===t));($('#grid').innerHTML=gridHTML(),reveal($('#grid')));break;
+  case 'filter':$('#side').classList.add('open');$('#scrim').classList.add('open');break;
+  case 'reset':shopF={q:'',cat:'All',max:maxPrice(),loc:'All',sort:'new',stock:false};render();break;
+  case 'role':{signRole=t.dataset.v;document.querySelectorAll('.rolec').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)});const on=signRole==='Farmer';$('#farmx').hidden=!on;$('#su-btn').textContent='Create '+(on?'farmer':'customer')+' account';break}
+  case 'view':{document.querySelectorAll('.ovals button').forEach(b=>b.classList.toggle('on',b===t));const m=$('#mainimg');const i=[...t.parentElement.children].indexOf(t);m.style.objectPosition=t.dataset.v;m.style.transformOrigin=t.dataset.v;m.style.transform=i?'scale(1.6)':'';break}
+  case 'paysearch':{const s=$('#paysearch');s.hidden=!s.hidden;if(!s.hidden)s.focus();break}
+  case 'eye':{const i=$('#li-pass');const show=i.type==='password';i.type=show?'text':'password';t.textContent=show?'Hide':'Show';t.setAttribute('aria-label',show?'Hide password':'Show password');break}
+  case 'demo':$('#li-email').value=t.dataset.e;$('#li-pass').value=t.dataset.p;$('#li-email').closest('form').requestSubmit();break;
+  case 'pedit':productModal(id);break;
+  case 'pdel':if(t.dataset.sure&&SERVER){api('products.php',{action:'delete',id}).then(sync).then(()=>{render();toast('Product deleted')}).catch(x=>toast(x.error||'Could not delete'))}else if(t.dataset.sure){db.products=db.products.filter(p=>p.id!==id);Object.values(db.carts).forEach(c=>{const i=c.findIndex(x=>x.id===id);if(i>-1)c.splice(i,1)});save();render();toast('Product deleted')}else{t.dataset.sure=1;t.textContent='Confirm delete?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Delete'}},4000)}break;
+ }
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='sq'){shopF.q=t.value;($('#grid').innerHTML=gridHTML(),reveal($('#grid')))}
+ if(t.id==='fmax'){shopF.max=+t.value;$('#fmaxl').textContent='up to '+peso(shopF.max);($('#grid').innerHTML=gridHTML(),reveal($('#grid')))}
+ if(t.id==='paysearch'){const q=t.value.toLowerCase();document.querySelectorAll('#payl li[data-n]').forEach(li=>li.hidden=!li.dataset.n.includes(q))}
+});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='floc'){shopF.loc=t.value;($('#grid').innerHTML=gridHTML(),reveal($('#grid')))}
+ if(t.id==='fsort'){shopF.sort=t.value;($('#grid').innerHTML=gridHTML(),reveal($('#grid')))}
+ if(t.id==='fstock'){shopF.stock=t.checked;($('#grid').innerHTML=gridHTML(),reveal($('#grid')))}
+ if(t.name==='mode'){coMode=t.value;render()}
+ if(t.name==='pay')coPay=t.value;
+ if(t.dataset.actChange==='status'){const o=db.orders.find(x=>x.id===t.dataset.id);if(o){const prev=o.status;o.status=t.value;if(SERVER)api('orders.php',{action:'status',id:o.id,status:t.value}).catch(x=>{o.status=prev;render();toast(x.error||'Could not update status')});else save();const card=t.closest('.ord');card.querySelector('.track').outerHTML=track(o.status);toast(o.id+' is now '+o.status)}}
+ if(t.id==='su-photo'&&t.files[0]){const err=document.querySelector('[data-err="su-photo"]');try{suPhoto=await resizeImage(t.files[0]);$('#su-prev').src=suPhoto;$('#su-photo-l').textContent='Change photo';err.textContent=''}catch(x){err.textContent=x.message;suPhoto=null}}
+ if(t.id==='pm-photo'&&t.files[0]){try{pmImg=await resizeImage(t.files[0],500);$('#pm-prev').src=pmImg}catch(x){toast(x.message)}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+addEventListener('hashchange',render);
+addEventListener('scroll',()=>{const n=$('#nav');if(n)n.classList.toggle('sc',scrollY>8)},{passive:true});
+
+(async()=>{if(location.protocol.startsWith('http')){try{await sync();SERVER=true}catch(e){db=LS.get(DBKEY,null)}}
+ if(!SERVER){try{await seed()}catch(e){db=db||{v:2,users:[],products:[],orders:[],carts:{},subs:[],seq:1040}}loadMe()}
+ render()})();
+}
+</script>
+</body>
+</html>
